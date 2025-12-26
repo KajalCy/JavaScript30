@@ -1,0 +1,111 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+/* FULL PAGE BACKGROUND */
+body {
+  min-height: 100vh;
+  background: url("images/ernys-k0p4CJu-yRo-unsplash.jpg") center/cover no-repeat;
+  /* For Unsplash:
+     background: url("https://images.unsplash.com/photo-1511379938547-c1f69419868d") center/cover no-repeat;
+  */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* OVERLAY FOR BETTER CONTRAST */
+/* body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+} */
+
+.instruction {
+  color: #ffffff;
+  font-size: 1rem;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0.9;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+
+/* DRUM KEYS CONTAINER */
+.keys {
+  display: flex;
+  flex-direction: row;   /* horizontal */
+  gap: 30px;             /* space between keys */
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+/* INDIVIDUAL KEY */
+.key {
+  width: 80px;
+  height: 80px;
+  border: 4px solid rgba(0, 0, 0, 1);
+  border-radius: 5px;
+  margin: 1 rem;
+  text-align: center;
+  color: #fff;
+  transition: all 0.08s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(0, 0, 0, 0);
+  justify-content: center;
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* KEY LETTER */
+.key kbd {
+  font-size: 30px;
+  display: block;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* SOUND NAME */
+.sound {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #ffc800; /* yellow accent */
+  margin-top: 4px;
+}
+
+/* ACTIVE / PLAYING EFFECT */
+.key:active,
+.key.playing {
+  transform: scale(1.08);
+  border-color: #facc15;
+  box-shadow:
+    0 4px 10px rgba(0, 0, 0, 0.7),
+    0 0 18px rgba(250, 204, 21, 0.7);
+  background: rgba(250, 204, 21, 0.15);
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .key {
+    width: 70px;
+    height: 70px;
+  }
+
+  .key kbd {
+    font-size: 1.2rem;
+  }
+}
